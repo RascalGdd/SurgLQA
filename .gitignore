@@ -9,3 +9,6 @@ wandb/
 *.safetensors
 *.pt
 *.pth
+
+data/
+runs/
