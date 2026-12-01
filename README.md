@@ -18,6 +18,8 @@ SurgLQA answers timestamped questions about long surgical videos. Faithful Tempo
 
 ## Colon-LQA data
 
+[Request access to Colon-LQA](https://docs.google.com/forms/d/e/1FAIpQLSdVcpR8brAMJ3k-LyI8O51oKSLLNxzBaWMdnGDZw4O5rf6H4w/viewform) using your educational email address. After you submit the application, Google Drive will email you a private download invitation.
+
 Extract `Colon-LQA.zip` from the repository root.
 
 ```bash
