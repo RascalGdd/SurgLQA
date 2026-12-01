@@ -55,17 +55,6 @@ Training first fits a candidate FTC and LoRA answer model. It then estimates tra
 
 For evaluation from an existing trained checkpoint, put its `adapter_config.json`, `adapter_model.safetensors`, `ftc.pt`, and `instructor.pt` in `$SURGLQA_OUTPUT/joint/` under a fresh output directory and run `bash scripts/test.sh`. The script generates grounding proposals and greedy answers for both templates. It saves answers, selected frame indices and policies in `full-in-*.jsonl` and `full-out-*.jsonl`, and writes aggregate metrics to `metrics.json`.
 
-## Colon-LQA results
-
-Table 1 of the paper reports the following results.
-
-| Question template | 4-gram precision | ROUGE-L | METEOR | Keyword accuracy |
-|---|---:|---:|---:|---:|
-| In-template | 74.37 | 85.03 | 83.00 | 66.67 |
-| Out-of-template | 38.01 | 69.50 | 65.85 | 65.73 |
-
-In `metrics.json`, `precision4` gives the 4-gram precision shown in the table. `BLEU4` gives standard corpus BLEU-4.
-
 ## Citation
 
 ```bibtex
