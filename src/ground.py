@@ -11,13 +11,13 @@ from common import (
     GROUND_MODEL,
     GROUND_STAGE,
     WORLD_SIZE,
-    audit,
+    validate_splits,
     questions,
     read_jsonl,
     rows,
     shard,
 )
-from paper_windows import centered_windows
+from temporal_windows import centered_windows
 
 PROMPT = """For EACH question above, find the minimal time interval [start, central, end] in seconds where the evidence is best visible. The central time is the timestamp in that question. Use an interval between 1 and 1.2 seconds long where possible. Return one triple per question in the same order, as a JSON array. No extra text."""
 number = r"-?\d+(?:\.\d+)?"
@@ -58,7 +58,7 @@ def match(raw, qs, duration):
 def main():
     rank = int(os.environ["LOCAL_RANK"])
     torch.cuda.set_device(rank)
-    audit()
+    validate_splits()
     backbone = GROUND_MODEL
     processor = AutoProcessor.from_pretrained(backbone)
     processor.video_processor.fps = 4

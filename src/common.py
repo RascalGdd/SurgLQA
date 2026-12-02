@@ -47,8 +47,7 @@ def records(stage, split):
     return data
 
 
-def audit():
+def validate_splits():
     cases = {s: {Path(r["video"]).name.split("_")[0] for r in rows(s)} for s in SPLITS}
     assert cases["train"].isdisjoint(cases["in"]) and cases["in"] == cases["out"]
     assert [r["video"] for r in rows("in")] == [r["video"] for r in rows("out")]
-    return {s: sorted(c) for s, c in cases.items()}

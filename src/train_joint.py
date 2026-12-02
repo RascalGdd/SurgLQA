@@ -22,7 +22,7 @@ from common import (
     DATA,
     GROUND_STAGE,
     OUT,
-    audit,
+    validate_splits,
     questions,
     read_jsonl,
     records,
@@ -136,7 +136,7 @@ def main():
     rank = int(os.environ["LOCAL_RANK"])
     torch.cuda.set_device(rank)
     set_seed(42)
-    audit()
+    validate_splits()
     items = rows("train")
     ground = records(GROUND_STAGE, "train")
     targets = defaultdict(dict)

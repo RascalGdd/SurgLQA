@@ -1,12 +1,14 @@
 import json
 
-from common import OUT, audit, records, rows
+from common import OUT, questions, records, rows, validate_splits
 from score import score
 
-result = {"cases": audit(), "splits": {}}
+validate_splits()
+result = {"splits": {}}
 for split in ("in", "out"):
     examples = []
-    for meta, r in zip(rows(split), records("full", split)):
+    annotations = rows(split)
+    for meta, r in zip(annotations, records("full", split)):
         assert meta["video"] == r["video"]
         examples.append(
             dict(
@@ -16,7 +18,7 @@ for split in ("in", "out"):
             )
         )
     metrics = score(examples, False)
-    assert metrics["questions"] == 750
+    assert metrics["questions"] == sum(len(questions(row)) for row in annotations)
     result["splits"][split] = metrics
 (OUT / "metrics.json").write_text(json.dumps(result, indent=2))
 print(json.dumps(result), flush=True)

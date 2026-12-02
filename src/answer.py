@@ -16,7 +16,7 @@ from common import (
     OUT,
     POLICIES,
     WORLD_SIZE,
-    audit,
+    validate_splits,
     questions,
     read_jsonl,
     records,
@@ -76,7 +76,7 @@ def main(mode):
     rank = int(os.environ["LOCAL_RANK"])
     torch.cuda.set_device(rank)
     set_seed(42)
-    audit()
+    validate_splits()
     model, proc = initialize(mode)
     if mode != "fixed":
         tok = AutoTokenizer.from_pretrained(BERT)

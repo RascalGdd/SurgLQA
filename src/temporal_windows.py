@@ -1,4 +1,4 @@
-"""Build the symmetric TMS windows in Eq. 5 from parsed localization outputs."""
+"""Build symmetric time windows around predicted evidence timestamps."""
 
 import argparse
 import json

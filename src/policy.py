@@ -6,7 +6,7 @@ import torch
 from torch import nn
 from transformers import AutoModel, AutoTokenizer, set_seed
 
-from common import BERT, GROUND_STAGE, OUT, POLICIES, audit, questions, records, rows
+from common import BERT, GROUND_STAGE, OUT, POLICIES, validate_splits, questions, records, rows
 
 
 def choose_indices(n, fps, count, windows, policies):
@@ -69,7 +69,7 @@ def fit():
     from score import parts
 
     set_seed(42)
-    audit()
+    validate_splits()
     scorer = RougeScorer(["rougeL"], use_stemmer=True)
     data = []
     target_dir = OUT
@@ -135,7 +135,7 @@ def fit():
     torch.save(net.state_dict(), target_dir / "instructor.pt")
     (target_dir / "instructor_training.json").write_text(
         json.dumps(
-            dict(n=len(data), losses=losses, cases=audit(), policy_order=POLICIES),
+            dict(n=len(data), losses=losses, policy_order=POLICIES),
             indent=2,
         )
     )
