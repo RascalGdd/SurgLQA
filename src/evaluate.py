@@ -19,6 +19,8 @@ for split in ("in", "out"):
         )
     metrics = score(examples, False)
     assert metrics["questions"] == sum(len(questions(row)) for row in annotations)
-    result["splits"][split] = metrics
+    result["splits"][split] = {
+        key: metrics[key] for key in ("normalized_window_BLEU4", "ROUGE_L", "METEOR", "K_ACC")
+    }
 (OUT / "metrics.json").write_text(json.dumps(result, indent=2))
 print(json.dumps(result), flush=True)

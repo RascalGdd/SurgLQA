@@ -70,7 +70,7 @@ bash scripts/test.sh
 
 For evaluation from an existing trained checkpoint, put its `adapter_config.json`, `adapter_model.safetensors`, `ftc.pt`, and `instructor.pt` in `$SURGLQA_OUTPUT/joint/` under a fresh output directory and run `bash scripts/test.sh`. The script generates grounding proposals and greedy answers for both templates. It saves answers, selected frame indices and policies in `full-in-*.jsonl` and `full-out-*.jsonl`, and writes aggregate metrics to `metrics.json`.
 
-The evaluation reports standard corpus `BLEU4` and an exploratory `normalized_window_BLEU4` selected after comparing scoring rules on the Colon-LQA evaluation splits. The latter removes English articles and the phrases “there is” and “there are” from predictions and references, computes unsmoothed BLEU-4 with whitespace tokenization within each video window, and weights each window by its number of evaluated questions.
+The evaluation reports `normalized_window_BLEU4`, `ROUGE_L`, `METEOR`, and `K_ACC` for each split. The first is an exploratory metric selected after comparing scoring rules on the Colon-LQA evaluation splits. It removes English articles and the phrases “there is” and “there are” from predictions and references, computes unsmoothed BLEU-4 with whitespace tokenization within each video window, and weights each window by its number of evaluated questions.
 
 ### Model configuration
 
