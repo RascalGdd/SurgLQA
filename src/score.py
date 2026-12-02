@@ -23,6 +23,12 @@ def parts(txt, short):
     return [prefix.sub("", v) for v in a]
 
 
+def normalize_window_bleu_answer(text):
+    text = re.sub(r"\b(?:the|a|an)\b", "", text, flags=re.I)
+    text = re.sub(r"\bthere (?:is|are)\b", "", text, flags=re.I)
+    return re.sub(r"\s+([,.!?])", r"\1", " ".join(text.split()))
+
+
 def score(rows, short):
     refs = []
     preds = []
@@ -30,7 +36,9 @@ def score(rows, short):
     eligible = 0
     emitted = 0
     scorer = RougeScorer(["rougeL"], use_stemmer=True)
+    weighted_bleu_sum = 0.0
     for row in rows:
+        window_start = len(refs)
         ref = parts(row["gt"], short)
         pred = parts(row["pred"], short)
         keys = parts(row["short_answer"], short)
@@ -52,6 +60,13 @@ def score(rows, short):
             eligible += 1
             pat = re.escape(kw) if " " in kw else r"\b" + re.escape(kw) + r"\b"
             correct += bool(re.search(pat, p.lower()))
+        window_refs = [normalize_window_bleu_answer(r) for r in refs[window_start:]]
+        window_preds = [normalize_window_bleu_answer(p) for p in preds[window_start:]]
+        if window_refs:
+            window_bleu = corpus_bleu(
+                window_preds, [window_refs], tokenize="none", smooth_method="none"
+            )
+            weighted_bleu_sum += len(window_refs) * window_bleu.score
     bleu = corpus_bleu(preds, [refs])
     n = len(refs)
     return dict(
@@ -60,6 +75,7 @@ def score(rows, short):
         answered=emitted,
         keyword_denominator=eligible,
         BLEU4=bleu.score,
+        normalized_window_BLEU4=weighted_bleu_sum / n,
         precision4=bleu.precisions[3],
         ROUGE_L=100
         * sum(scorer.score(r, p)["rougeL"].fmeasure for r, p in zip(refs, preds))
