@@ -4,7 +4,7 @@ Diandian Guo, Xikai Yang, Ruiyang Li, **Jialun Pei** (corresponding author), and
 
 The Chinese University of Hong Kong · [jialunpei@cuhk.edu.hk](mailto:jialunpei@cuhk.edu.hk)
 
-[Paper](https://papers.miccai.org/miccai-2026/1014-Paper0680.html) · [Video demo](https://github.com/user-attachments/assets/fef04460-cab6-4d87-8ac1-b246620fc05f) · [Colon-LQA application](https://docs.google.com/forms/d/e/1FAIpQLSdVcpR8brAMJ3k-LyI8O51oKSLLNxzBaWMdnGDZw4O5rf6H4w/viewform) · [Training and evaluation](#training-and-evaluation)
+[Paper](https://papers.miccai.org/miccai-2026/1014-Paper0680.html) · [Video demo](https://github.com/user-attachments/assets/fef04460-cab6-4d87-8ac1-b246620fc05f) · [Colon-LQA application](https://docs.google.com/forms/d/e/1FAIpQLSdVcpR8brAMJ3k-LyI8O51oKSLLNxzBaWMdnGDZw4O5rf6H4w/viewform) · [Checkpoint](https://drive.google.com/file/d/1s09SVlnv8YoQJRqG8uh3bre-Futj75mT/view?usp=drivesdk) · [Training and evaluation](#training-and-evaluation)
 
 [![SurgLQA framework showing FTC and TMS](assets/framework.png)](assets/framework.pdf)
 
@@ -62,13 +62,20 @@ Training first fits a candidate FTC and LoRA answer model. It then estimates tra
 
 ### Evaluate a checkpoint
 
-To evaluate the training run above, keep the same environment and run
+Download the [Colon-LQA checkpoint](https://drive.google.com/file/d/1s09SVlnv8YoQJRqG8uh3bre-Futj75mT/view?usp=drivesdk) and extract it into a fresh output directory. The archive contains the trained LoRA adapter, FTC module, and policy instructor under `joint/`. Set up the models and dataset as described above, then run from the repository root:
 
 ```bash
+export SURGLQA_OUTPUT="$PWD/runs/colon-lqa-checkpoint"
+mkdir -p "$SURGLQA_OUTPUT"
+unzip SurgLQA-Colon-LQA-checkpoint.zip -d "$SURGLQA_OUTPUT"
 bash scripts/test.sh
 ```
 
-For evaluation from an existing trained checkpoint, put its `adapter_config.json`, `adapter_model.safetensors`, `ftc.pt`, and `instructor.pt` in `$SURGLQA_OUTPUT/joint/` under a fresh output directory and run `bash scripts/test.sh`. The script generates grounding proposals and greedy answers for both templates. It saves answers, selected frame indices and policies in `full-in-*.jsonl` and `full-out-*.jsonl`, and writes aggregate metrics to `metrics.json`.
+Archive SHA-256: `7f457b440b95ae0045b8416d03aeecbb0227cfccf7325c8d215d379571c18ba1`.
+
+To evaluate your own training run, keep `SURGLQA_OUTPUT` set to that run and execute `bash scripts/test.sh`.
+
+The script generates grounding proposals and greedy answers for both templates. It saves answers, selected frame indices and policies in `full-in-*.jsonl` and `full-out-*.jsonl`, and writes aggregate metrics to `metrics.json`.
 
 ### Model configuration
 
