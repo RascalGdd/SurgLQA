@@ -4,13 +4,13 @@ Diandian Guo, Xikai Yang, Ruiyang Li, **Jialun Pei** (corresponding author), and
 
 The Chinese University of Hong Kong · [jialunpei@cuhk.edu.hk](mailto:jialunpei@cuhk.edu.hk)
 
-[Paper](https://arxiv.org/abs/2605.17915) · [Video demo](https://github.com/user-attachments/assets/fef04460-cab6-4d87-8ac1-b246620fc05f) · [Colon-LQA application](https://docs.google.com/forms/d/e/1FAIpQLSdVcpR8brAMJ3k-LyI8O51oKSLLNxzBaWMdnGDZw4O5rf6H4w/viewform) · [Training and evaluation](#training-and-evaluation)
+[Paper](https://papers.miccai.org/miccai-2026/1014-Paper0680.html) · [Video demo](https://github.com/user-attachments/assets/fef04460-cab6-4d87-8ac1-b246620fc05f) · [Colon-LQA application](https://docs.google.com/forms/d/e/1FAIpQLSdVcpR8brAMJ3k-LyI8O51oKSLLNxzBaWMdnGDZw4O5rf6H4w/viewform) · [Training and evaluation](#training-and-evaluation)
 
 [![SurgLQA framework showing FTC and TMS](assets/framework.png)](assets/framework.pdf)
 
 ## Abstract
 
-SurgLQA answers timestamped questions about long surgical videos. Faithful Temporal Consolidation (FTC) compresses visual tokens and learns to reconstruct masked features. Temporally-Grounded Multi-Policy Scaling (TMS) locates evidence and selects a sampling policy for each question before the model generates answers for the video window.
+Surgical Video Question Answering (VideoQA) provides a promising paradigm for dynamic intraoperative interpretation, enabling real-time decision support and context-aware retrieval in clinical environments. Nevertheless, existing approaches are predominantly restricted to images or short clips, limiting their ability to model long-range procedural dynamics and causal dependencies across extended surgical workflows. To address this challenge, we propose SurgLQA, a unified long-horizon VideoQA framework for scalable surgical reasoning. This framework incorporates Faithful Temporal Consolidation (FTC), which leverages intrinsic temporal cues to construct compact long-range representations while preserving fine-grained temporal fidelity. Further, we develop Temporally-Grounded Multi-Policy Scaling (TMS), an adaptive test-time inference paradigm that strategically adjusts policy-level reasoning capacity within temporally grounded contexts. To facilitate systematic evaluation, we restructured a long-duration colonoscopy VideoQA benchmark, Colon-LQA, and conducted extensive experiments on Colon-LQA and REAL-Colon-VQA. Experimental results demonstrate that our approach achieves consistent performance gains in long-range reasoning with temporally grounded inference. Code link: [SurgLQA](https://github.com/RascalGdd/SurgLQA).
 
 ## Getting started
 
@@ -77,10 +77,14 @@ The model loaders use `Qwen/Qwen3-VL-2B-Instruct` for answers, `Qwen/Qwen3-VL-8B
 ## Citation
 
 ```bibtex
-@article{guo2026surglqa,
-  title   = {SurgLQA: Scalable Long-Horizon Surgical Video Question Answering},
-  author  = {Guo, Diandian and Yang, Xikai and Li, Ruiyang and Pei, Jialun and Heng, Pheng-Ann},
-  journal = {arXiv preprint arXiv:2605.17915},
-  year    = {2026}
+@InProceedings{GuoDia_SurgLQA_MICCAI2026,
+  author = { Guo, Diandian AND Yang, Xikai AND Li, Ruiyang AND Pei, Jialun AND Heng, Pheng-Ann},
+  title = { { SurgLQA: Scalable Long-Horizon Surgical Video Question Answering } },
+  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},
+  year = {2026},
+  publisher = {Springer Nature Switzerland},
+  volume = {LNCS 16892},
+  month = {September},
+  page = {552 -- 562}
 }
 ```
