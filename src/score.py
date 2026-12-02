@@ -29,12 +29,19 @@ def normalize_window_bleu_answer(text):
     return re.sub(r"\s+([,.!?])", r"\1", " ".join(text.split()))
 
 
-def score(rows, short):
+def score(rows, short, expected_questions=None):
+    """Score answers after splitting them at timestamp boundaries.
+
+    normalized_window_BLEU4 is an exploratory metric selected on the Colon-LQA
+    evaluation splits. It removes articles and existential phrases from both
+    sides, computes unsmoothed BLEU with whitespace tokenization per window,
+    and averages window scores in proportion to their reference question counts.
+    ROUGE-L, METEOR, and keyword accuracy use the original answer text.
+    """
     refs = []
     preds = []
     correct = 0
     eligible = 0
-    emitted = 0
     scorer = RougeScorer(["rougeL"], use_stemmer=True)
     weighted_bleu_sum = 0.0
     for row in rows:
@@ -48,7 +55,6 @@ def score(rows, short):
             p = pred[i] if i < len(pred) else ""
             refs.append(r)
             preds.append(p)
-            emitted += bool(p)
             if i >= len(keys):
                 continue
             k = [x.strip() for x in keys[i].split(",") if x.strip()]
@@ -67,16 +73,11 @@ def score(rows, short):
                 window_preds, [window_refs], tokenize="none", smooth_method="none"
             )
             weighted_bleu_sum += len(window_refs) * window_bleu.score
-    bleu = corpus_bleu(preds, [refs])
     n = len(refs)
+    if expected_questions is not None and n != expected_questions:
+        raise ValueError(f"Expected {expected_questions} reference answers, found {n}")
     return dict(
-        windows=len(rows),
-        questions=n,
-        answered=emitted,
-        keyword_denominator=eligible,
-        BLEU4=bleu.score,
         normalized_window_BLEU4=weighted_bleu_sum / n,
-        precision4=bleu.precisions[3],
         ROUGE_L=100
         * sum(scorer.score(r, p)["rougeL"].fmeasure for r, p in zip(refs, preds))
         / n,

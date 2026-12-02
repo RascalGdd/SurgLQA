@@ -70,8 +70,6 @@ bash scripts/test.sh
 
 For evaluation from an existing trained checkpoint, put its `adapter_config.json`, `adapter_model.safetensors`, `ftc.pt`, and `instructor.pt` in `$SURGLQA_OUTPUT/joint/` under a fresh output directory and run `bash scripts/test.sh`. The script generates grounding proposals and greedy answers for both templates. It saves answers, selected frame indices and policies in `full-in-*.jsonl` and `full-out-*.jsonl`, and writes aggregate metrics to `metrics.json`.
 
-The evaluation reports `normalized_window_BLEU4`, `ROUGE_L`, `METEOR`, and `K_ACC` for each split. The first is an exploratory metric selected after comparing scoring rules on the Colon-LQA evaluation splits. It removes English articles and the phrases “there is” and “there are” from predictions and references, computes unsmoothed BLEU-4 with whitespace tokenization within each video window, and weights each window by its number of evaluated questions.
-
 ### Model configuration
 
 The model loaders use `Qwen/Qwen3-VL-2B-Instruct` for answers, `Qwen/Qwen3-VL-8B-Instruct` for temporal grounding, and `google-bert/bert-base-uncased` for the policy instructor. For offline use, point `SURGLQA_QA_MODEL`, `SURGLQA_GROUND_MODEL`, and `SURGLQA_BERT_MODEL` at the respective local model directories.
