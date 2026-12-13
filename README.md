@@ -4,7 +4,7 @@ Diandian Guo, Xikai Yang, Ruiyang Li, **Jialun Pei** (corresponding author), and
 
 The Chinese University of Hong Kong · [jialunpei@cuhk.edu.hk](mailto:jialunpei@cuhk.edu.hk)
 
-[Paper](https://papers.miccai.org/miccai-2026/1014-Paper0680.html) · [Video demo](https://github.com/user-attachments/assets/fef04460-cab6-4d87-8ac1-b246620fc05f) · [Colon-LQA application](https://docs.google.com/forms/d/e/1FAIpQLSdVcpR8brAMJ3k-LyI8O51oKSLLNxzBaWMdnGDZw4O5rf6H4w/viewform) · [Checkpoint](https://drive.google.com/file/d/1s09SVlnv8YoQJRqG8uh3bre-Futj75mT/view?usp=drivesdk) · [Training and evaluation](#training-and-evaluation)
+[Paper](https://papers.miccai.org/miccai-2026/1014-Paper0680.html) · [Video demo](https://github.com/user-attachments/assets/fef04460-cab6-4d87-8ac1-b246620fc05f) · [Colon-LQA application](https://huggingface.co/datasets/RascalGdd/Colon-LQA) · [Checkpoint](https://drive.google.com/file/d/1s09SVlnv8YoQJRqG8uh3bre-Futj75mT/view?usp=drivesdk) · [Training and evaluation](#training-and-evaluation)
 
 [![SurgLQA framework showing FTC and TMS](assets/framework.png)](assets/framework.pdf)
 
@@ -27,7 +27,7 @@ python -m nltk.downloader wordnet omw-1.4
 
 ### Prepare Colon-LQA
 
-[Request access to Colon-LQA](https://docs.google.com/forms/d/e/1FAIpQLSdVcpR8brAMJ3k-LyI8O51oKSLLNxzBaWMdnGDZw4O5rf6H4w/viewform) using your educational email address. After you submit the application, Google Drive will email you a private download invitation.
+[Request access to Colon-LQA](https://huggingface.co/datasets/RascalGdd/Colon-LQA) using your educational email address. After approval, sign in to Hugging Face to download the dataset.
 
 Extract `Colon-LQA.zip` from the repository root.
 
